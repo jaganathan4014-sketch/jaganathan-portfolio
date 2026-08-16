@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Jaganathan — Cybersecurity Student | Aspiring Cloud Security Engineer">
+<title>Jaganathan — Cybersecurity</title>
+<style>
+:root{
+ --bg:#05070a;--panel:#0a0e13;--panel2:#0e141b;--text:#f3f7fa;--muted:#8c9aa7;
+ --cyan:#00e5ff;--green:#00ff9c;--border:rgba(255,255,255,.09);
+ --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+.container{width:min(var(--max),92%);margin:auto}
+#network{position:fixed;inset:0;z-index:-5;opacity:.42}
+body:before{content:"";position:fixed;inset:0;z-index:-4;pointer-events:none;background:
+radial-gradient(circle at 70% 15%,rgba(0,229,255,.09),transparent 28%),
+radial-gradient(circle at 20% 70%,rgba(0,255,156,.045),transparent 25%)}
+body:after{content:"";position:fixed;inset:0;z-index:10;pointer-events:none;opacity:.035;background:repeating-linear-gradient(0deg,#fff 0,#fff 1px,transparent 1px,transparent 4px)}
+nav{height:72px;position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(5,7,10,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between}
+.logo{font:800 15px/1 monospace;letter-spacing:1px}.logo span{color:var(--cyan)}
+.navlinks{display:flex;gap:30px;list-style:none}.navlinks a{font:600 12px monospace;color:#a9b6c1;transition:.25s}.navlinks a:hover{color:var(--cyan)}
+.menu{display:none;background:none;color:#fff;border:1px solid var(--border);border-radius:7px;padding:8px 10px}
+.hero{min-height:100vh;padding-top:72px;display:flex;align-items:center}
+.heroGrid{display:grid;grid-template-columns:1.15fr .85fr;gap:70px;align-items:center}
+.eyebrow{font:700 11px monospace;letter-spacing:3px;color:var(--green);margin-bottom:18px}
+.eyebrow:before{content:"// ";color:var(--cyan)}
+h1{font-size:clamp(3.5rem,8vw,7rem);line-height:.86;letter-spacing:-6px;margin-bottom:27px}
+.hollow{color:transparent;-webkit-text-stroke:1px #63717d}
+.accent{color:var(--cyan)}
+.heroLead{font-size:1.08rem;color:var(--muted);max-width:670px}
+.heroLead strong{color:#dce7ee}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{padding:12px 18px;border:1px solid var(--border);border-radius:6px;font:800 11px monospace;letter-spacing:.5px;transition:.25s}
+.btn:hover{transform:translateY(-3px);border-color:var(--cyan)}
+.btn.primary{background:var(--cyan);color:#001014;border-color:var(--cyan);box-shadow:0 0 35px rgba(0,229,255,.15)}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:22px;color:#7f919e;font:11px monospace}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 1.5s infinite}@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+
+/* Security dashboard */
+.dashboard{background:rgba(8,12,17,.92);border:1px solid rgba(0,229,255,.16);border-radius:12px;box-shadow:0 25px 80px rgba(0,0,0,.35);overflow:hidden}
+.dashTop{height:44px;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 13px;gap:6px}.circle{width:8px;height:8px;border-radius:50%;background:#3b4650}.dashTitle{font:10px monospace;color:#687984;margin-left:8px}
+.dashBody{padding:20px;font:11px/1.8 monospace;color:#8294a1}
+.command{color:var(--green)}.blue{color:var(--cyan)}.ok{color:#70f8b7}
+.chart{height:110px;margin:13px 0;border:1px solid var(--border);position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(0,229,255,.035),transparent)}
+.chart:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.5%,rgba(255,255,255,.04) 50%,transparent 50.5%),linear-gradient(0deg,transparent 49.5%,rgba(255,255,255,.04) 50%,transparent 50.5%);background-size:40px 40px}
+.wave{position:absolute;left:-10%;width:120%;height:100%;top:0}
+.wave svg{width:100%;height:100%}.wave path{fill:none;stroke:var(--cyan);stroke-width:1.5;stroke-dasharray:8 5;animation:dash 5s linear infinite}@keyframes dash{to{stroke-dashoffset:-65}}
+.metricGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.metric{border:1px solid var(--border);padding:10px;background:rgba(255,255,255,.018)}.metric b{display:block;color:#e6f5fb;font-size:13px}.metric span{color:#61737f;font-size:9px}
+section{padding:110px 0;border-top:1px solid rgba(255,255,255,.035)}
+.sectionHead{margin-bottom:42px}.number{font:700 10px monospace;color:var(--cyan);letter-spacing:2px}.title{font-size:2.5rem;letter-spacing:-1px;margin:6px 0 10px}.subtitle{color:var(--muted);max-width:680px}
+.aboutGrid{display:grid;grid-template-columns:1fr .8fr;gap:20px}.panel{border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,.018);padding:28px}.panel p{color:var(--muted);margin-bottom:14px;line-height:1.8}.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fact{border:1px solid var(--border);padding:20px;border-radius:8px}.fact b{display:block;font-size:1.7rem;color:var(--cyan)}.fact span{font-size:11px;color:var(--muted)}
+.skillGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.skill{border:1px solid var(--border);padding:18px;border-radius:8px;background:rgba(255,255,255,.015)}.skillTop{display:flex;justify-content:space-between;font-size:12px}.skillTop span{color:var(--cyan);font-family:monospace}.track{height:3px;background:#162027;margin-top:12px;overflow:hidden}.track i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));transform-origin:left;animation:grow 1.5s ease both}@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.projectGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.project{position:relative;min-height:235px;padding:26px;border:1px solid var(--border);border-radius:10px;background:linear-gradient(145deg,rgba(0,229,255,.035),rgba(255,255,255,.012));transition:.3s;overflow:hidden}.project:hover{transform:translateY(-6px);border-color:rgba(0,229,255,.35)}.project:after{content:"";position:absolute;right:-50px;bottom:-50px;width:130px;height:130px;border:1px solid rgba(0,229,255,.08);transform:rotate(45deg)}.projectNo{font:700 10px monospace;color:var(--green)}.project h3{font-size:1.2rem;margin:9px 0}.project p{font-size:13px;color:var(--muted);max-width:570px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:17px}.tag{font:9px monospace;color:#a6bac6;padding:5px 7px;border:1px solid var(--border);border-radius:4px}
+.timeline{max-width:850px}.item{display:grid;grid-template-columns:120px 1fr;gap:25px;padding:24px 0;border-bottom:1px solid var(--border)}.item .year{font:700 10px monospace;color:var(--green)}.item h3{font-size:1.05rem}.item p{font-size:13px;color:var(--muted);margin-top:5px}
+.contactGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.contactLink{display:block;border:1px solid var(--border);padding:15px;margin-top:9px;border-radius:7px;font:700 11px monospace;color:#b8c9d2;transition:.2s}.contactLink:hover{color:var(--cyan);border-color:var(--cyan)}
+footer{border-top:1px solid var(--border);padding:30px;text-align:center;color:#586c79;font:10px monospace}
+.reveal{opacity:0;transform:translateY(22px);transition:.75s}.reveal.visible{opacity:1;transform:none}
+@media(max-width:850px){.heroGrid,.aboutGrid,.contactGrid{grid-template-columns:1fr}.projectGrid{grid-template-columns:1fr}.skillGrid{grid-template-columns:1fr}.navlinks{display:none;position:absolute;top:72px;left:0;right:0;background:#05080c;padding:20px 4%;flex-direction:column;gap:17px;border-bottom:1px solid var(--border)}.navlinks.open{display:flex}.menu{display:block}.hero{padding:125px 0 80px}}
+@media(max-width:550px){h1{letter-spacing:-3px}.facts{grid-template-columns:1fr 1fr}.item{grid-template-columns:1fr;gap:7px}.title{font-size:2.1rem}section{padding:75px 0}}
+</style>
+</head>
+<body>
+<canvas id="network"></canvas>
+
+<nav><div class="container nav">
+<a class="logo" href="#home">JAGANATHAN<span>.SEC</span></a>
+<button class="menu" id="menu">☰</button>
+<ul class="navlinks" id="navlinks">
+<li><a href="#about">ABOUT</a></li><li><a href="#skills">SKILLS</a></li><li><a href="#projects">PROJECTS</a></li><li><a href="#journey">JOURNEY</a></li><li><a href="#contact">CONTACT</a></li>
+</ul></div></nav>
+
+<section class="hero" id="home"><div class="container heroGrid">
+<div class="reveal">
+<div class="eyebrow">CYBERSECURITY / CLOUD SECURITY</div>
+<h1>SECURE<br><span class="hollow">SYSTEMS.</span><br><span class="accent">BUILD FUTURE.</span></h1>
+<p class="heroLead">I’m <strong>Jaganathan</strong>, a cybersecurity student focused on practical security engineering, Linux, networking, AI and cloud security. I build projects to turn what I learn into real defensive systems.</p>
+<div class="actions"><a class="btn primary" href="#projects">VIEW MY WORK</a><a class="btn" href="#contact">GET IN TOUCH</a></div>
+<div class="status"><i></i> CURRENTLY LEARNING — CLOUD SECURITY & SOC</div>
+</div>
+
+<div class="dashboard reveal">
+<div class="dashTop"><i class="circle"></i><i class="circle"></i><i class="circle"></i><span class="dashTitle">security_ops / dashboard</span></div>
+<div class="dashBody">
+<div><span class="command">root@security-lab:~$</span> monitor --live</div>
+<div class="chart"><div class="wave"><svg viewBox="0 0 800 120" preserveAspectRatio="none"><path d="M0,83 C55,60 70,92 125,74 S195,30 250,66 S325,108 385,58 S455,18 515,62 S590,101 650,52 S720,35 800,60"/></svg></div></div>
+<div class="metricGrid">
+<div class="metric"><b>NETWORK</b><span class="ok">● MONITORING</span></div>
+<div class="metric"><b>PROCESS</b><span class="ok">● MONITORING</span></div>
+<div class="metric"><b>THREAT ENGINE</b><span class="blue">READY</span></div>
+<div class="metric"><b>CLOUD</b><span class="blue">LEARNING</span></div>
+</div><br>
+<span class="command">root@security-lab:~$</span> profile<br>
+FOCUS: <span class="blue">Cloud Security</span><br>
+STACK: Python / Linux / Networking<br>
+MISSION: <span class="ok">LEARN • BUILD • DEFEND</span><br><br>
+<span class="command">root@security-lab:~$</span> _
+</div></div>
+</div></section>
+
+<section id="about"><div class="container reveal">
+<div class="sectionHead"><div class="number">01 — PROFILE</div><h2 class="title">About Me</h2><p class="subtitle">A cybersecurity student building practical skills through security projects and continuous learning.</p></div>
+<div class="aboutGrid"><div class="panel"><p>I’m a 2nd-year Cybersecurity student interested in how systems, networks and cloud environments can be secured against real-world threats.</p><p>My approach is hands-on: build a tool, test it in a controlled lab, understand what happened, then improve it.</p><p>My main career direction is <strong>Cloud Security</strong>, with growing interest in SOC operations, identity security, monitoring and security automation.</p></div>
+<div class="facts"><div class="fact"><b>02+</b><span>Years learning</span></div><div class="fact"><b>04+</b><span>Security projects</span></div><div class="fact"><b>Linux</b><span>Security lab</span></div><div class="fact"><b>AWS</b><span>Cloud direction</span></div></div></div>
+</div></section>
+
+<section id="skills"><div class="container reveal">
+<div class="sectionHead"><div class="number">02 — ARSENAL</div><h2 class="title">Technical Skills</h2><p class="subtitle">Core technologies and security domains I’m developing.</p></div>
+<div class="skillGrid">
+<div class="skill"><div class="skillTop"><b>Cybersecurity</b><span>CORE</span></div><div class="track"><i style="width:82%"></i></div></div>
+<div class="skill"><div class="skillTop"><b>Linux / Kali Linux</b><span>CORE</span></div><div class="track"><i style="width:82%"></i></div></div>
+<div class="skill"><div class="skillTop"><b>Networking</b><span>CORE</span></div><div class="track"><i style="width:76%"></i></div></div>
+<div class="skill"><div class="skillTop"><b>Python</b><span>BUILDING</span></div><div class="track"><i style="width:72%"></i></div></div>
+<div class="skill"><div class="skillTop"><b>Cloud Security / AWS</b><span>LEARNING</span></div><div class="track"><i style="width:58%"></i></div></div>
+<div class="skill"><div class="skillTop"><b>SOC / IDS</b><span>BUILDING</span></div><div class="track"><i style="width:67%"></i></div></div>
+<div class="skill"><div class="skillTop"><b>Java</b><span>BUILDING</span></div><div class="track"><i style="width:58%"></i></div></div>
+<div class="skill"><div class="skillTop"><b>Scapy / SQLite</b><span>BUILDING</span></div><div class="track"><i style="width:63%"></i></div></div>
+</div></div></section>
+
+<section id="projects"><div class="container reveal">
+<div class="sectionHead"><div class="number">03 — SELECTED WORK</div><h2 class="title">Security Projects</h2><p class="subtitle">Practical projects from my cybersecurity learning journey.</p></div>
+<div class="projectGrid">
+<article class="project"><div class="projectNo">01 / NETWORK DEFENSE</div><h3>CyberShield — Network IDS</h3><p>Python-based intrusion detection project that captures traffic, analyzes packets and records security events using Scapy and SQLite.</p><div class="tags"><span class="tag">PYTHON</span><span class="tag">SCAPY</span><span class="tag">SQLITE</span><span class="tag">IDS</span></div></article>
+<article class="project"><div class="projectNo">02 / LINUX SECURITY</div><h3>ProcessDNA — Real-Time Monitor</h3><p>Linux process monitoring project designed to observe process activity and identify potentially risky behavior in real time.</p><div class="tags"><span class="tag">PYTHON</span><span class="tag">LINUX</span><span class="tag">MONITORING</span></div></article>
+<article class="project"><div class="projectNo">03 / AI SECURITY</div><h3>CyberPilot AI</h3><p>Local AI cybersecurity assistant concept combining an LLM with security-focused tools for analysis and learning.</p><div class="tags"><span class="tag">PYTHON</span><span class="tag">OLLAMA</span><span class="tag">LLM</span></div></article>
+<article class="project"><div class="projectNo">04 / CLOUD SECURITY</div><h3>CloudGuardian AI</h3><p>AWS Cloud Security SOC concept for monitoring, misconfiguration detection, threat visibility and security automation.</p><div class="tags"><span class="tag">AWS</span><span class="tag">CLOUD</span><span class="tag">AI</span><span class="tag">SOC</span></div></article>
+</div></div></section>
+
+<section id="journey"><div class="container reveal">
+<div class="sectionHead"><div class="number">04 — DEVELOPMENT</div><h2 class="title">My Security Journey</h2><p class="subtitle">The roadmap I’m following toward Cloud Security Engineering.</p></div>
+<div class="timeline">
+<div class="item"><div class="year">STAGE 01</div><div><h3>Networking + Linux</h3><p>TCP/IP, DNS, HTTP, routing, Linux administration and security fundamentals.</p></div></div>
+<div class="item"><div class="year">STAGE 02</div><div><h3>SOC + Threat Detection</h3><p>Logs, SIEM concepts, IDS/IPS, monitoring, alerting and incident response.</p></div></div>
+<div class="item"><div class="year">STAGE 03</div><div><h3>AWS Fundamentals</h3><p>IAM, EC2, S3, VPC, CloudTrail and secure cloud architecture.</p></div></div>
+<div class="item"><div class="year">STAGE 04</div><div><h3>Cloud Security Engineering</h3><p>Identity security, cloud posture, detection engineering, DevSecOps and automation.</p></div></div>
+</div></div></section>
+
+<section id="contact"><div class="container reveal">
+<div class="sectionHead"><div class="number">05 — CONNECT</div><h2 class="title">Let’s Build Something Secure.</h2><p class="subtitle">Open to learning, collaboration, cybersecurity projects and future opportunities.</p></div>
+<div class="contactGrid"><div class="panel"><p>If you’re interested in cybersecurity, cloud security or security projects, connect with me.</p><a class="contactLink" href="https://www.linkedin.com/" target="_blank">LINKEDIN ↗</a><a class="contactLink" href="https://github.com/" target="_blank">GITHUB ↗</a><a class="contactLink" href="mailto:your-email@example.com">EMAIL ↗</a></div><div class="panel"><p><strong>PROFILE</strong></p><a class="contactLink">ROLE — Cybersecurity Student</a><a class="contactLink">FOCUS — Cloud Security</a><a class="contactLink">LAB — Linux / Kali Linux</a><a class="contactLink">LANGUAGES — Python / Java</a></div></div>
+</div></section>
+</main>
+
+<footer>© <span id="year"></span> JAGANATHAN.SEC — Built with HTML, CSS & JavaScript. No stock images.</footer>
+
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+const menu=document.getElementById("menu"),nav=document.getElementById("navlinks");
+menu.onclick=()=>nav.classList.toggle("open");
+document.querySelectorAll(".navlinks a").forEach(a=>a.onclick=()=>nav.classList.remove("open"));
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("visible")}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(e=>observer.observe(e));
+
+const canvas=document.getElementById("network"),ctx=canvas.getContext("2d");
+let W,H,nodes=[];
+function resize(){
+ W=canvas.width=innerWidth;H=canvas.height=innerHeight;
+ nodes=Array.from({length:Math.min(70,Math.floor(W/18))},()=>({
+ x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.6+.4
+ }));
+}
+function animate(){
+ ctx.clearRect(0,0,W,H);
+ for(const p of nodes){
+  p.x+=p.vx;p.y+=p.vy;
+  if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+ }
+ for(let i=0;i<nodes.length;i++){
+  const p=nodes[i];
+  for(let j=i+1;j<nodes.length;j++){
+   const q=nodes[j],d=Math.hypot(p.x-q.x,p.y-q.y);
+   if(d<145){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle="rgba(0,229,255,"+(0.12*(1-d/145))+")";ctx.stroke()}
+  }
+  ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle="rgba(0,229,255,.65)";ctx.fill();
+ }
+ requestAnimationFrame(animate);
+}
+resize();animate();addEventListener("resize",resize);
+</script>
+</body>
+</html>
